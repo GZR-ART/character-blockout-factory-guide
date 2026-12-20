@@ -99,7 +99,7 @@ function route(){
  let dest=location.hash.slice(1)||'start';
  if(dest==='main'){document.querySelector('main').focus();return}
  if(dest==='guide')dest='lesson-install';
- const id=dest.split('-')[1];
+ const id=dest.startsWith('lesson-')?dest.slice(7):dest.split('-')[1];
  const item=dest.startsWith('ref-')?refs.find(a=>a.dataset.ref===id):null;
  topicIndex=dest.startsWith('lesson-')?topics.findIndex(a=>a.dataset.topic===id):-1;
  const topic=topics[topicIndex],fragment=document.getElementById(dest);
